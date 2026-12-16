@@ -103,18 +103,18 @@ label.sl input{grid-column:1/-1;width:100%;min-height:32px;accent-color:var(--in
    <button class="big alt" id="btnWind">감기 (누르고 있기)</button>
    <div class="chips" id="speeds" role="group" aria-label="셔터 속도"></div>
    <div class="chips" id="modes" role="group" aria-label="기구 방식">
-    <button id="mCad" aria-pressed="false">현재 CAD</button>
-    <button id="mFix" aria-pressed="true">수정안</button>
+    <button id="mCad" aria-pressed="false">수정 전 (v2.0)</button>
+    <button id="mFix" aria-pressed="true">현재 CAD (v2.1)</button>
    </div>
   </div>
   <div class="msg" id="msg"></div>
   <div class="grid4">
    <label class="sl">슬로 모션 <output id="oSlow"></output><input id="slow" type="range" min="20" max="600" step="10" value="150"></label>
-   <label class="sl">막 1 스프링 예압 <output id="oN1"></output><input id="n1" type="range" min="0" max="8" step="0.1" value="4"></label>
-   <label class="sl">막 2 스프링 예압 <output id="oN2"></output><input id="n2" type="range" min="0" max="8" step="0.1" value="1.8"></label>
-   <label class="sl">막 겹침 (캐핑) <output id="oOv"></output><input id="ov" type="range" min="0.5" max="3" step="0.1" value="2"></label>
-   <label class="sl">런업 (게이트 전 주행) <output id="oG0"></output><input id="g0" type="range" min="2" max="6" step="0.1" value="4"></label>
-   <label class="sl">트립 각도 <output id="oTh"></output><input id="th" type="range" min="0" max="330" step="1" value="95"></label>
+   <label class="sl">막 1 스프링 예압 <output id="oN1"></output><input id="n1" type="range" min="0" max="8" step="0.1" value="1.6"></label>
+   <label class="sl">막 2 스프링 예압 <output id="oN2"></output><input id="n2" type="range" min="0" max="8" step="0.1" value="0.8"></label>
+   <label class="sl">막 겹침 (캐핑) <output id="oOv"></output><input id="ov" type="range" min="0.5" max="4" step="0.1" value="2"></label>
+   <label class="sl">런업 (게이트 전 주행) <output id="oG0"></output><input id="g0" type="range" min="2" max="6" step="0.1" value="5"></label>
+   <label class="sl">트립 각도 <output id="oTh"></output><input id="th" type="range" min="0" max="330" step="0.1" value="31.5"></label>
   </div>
   <p class="mute" style="margin-top:10px">예압 0.1회전 = 바닥 장력 래칫 1칸(36°). 속도 칩을 누르면 트립 각이 그 속도의 다이얼 위치로 바뀝니다.</p>
  </div>
@@ -137,17 +137,18 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   <div>
    <h2>속도별 다이얼 각도</h2>
    <p class="mute">가운데 노출이 공칭 속도가 되는 트립 각을 지금 설정(예압·겹침·런업)으로 풀었습니다.</p>
-   <div class="scroll"><table id="tab"><thead><tr><th>속도</th><th class="n">CAD 각도</th><th class="n">CAD 실제 노출</th><th class="n">맞는 각도</th><th class="n">좌우 편차</th></tr></thead><tbody></tbody></table></div>
+   <div class="scroll"><table id="tab"><thead><tr><th>속도</th><th class="n">다이얼 각도</th><th class="n">실제 노출</th><th class="n">맞는 각도</th><th class="n">게이트 안 최대 편차</th></tr></thead><tbody></tbody></table></div>
    <button class="apply" id="useRec">속도 칩을 맞는 각도로 쓰기</button>
    <h2 style="margin-top:22px">막 주행 곡선</h2>
    <svg id="chart" role="img" aria-label="막 위치-시간 그래프"></svg>
    <div class="mute">가로: 1막 출발 후 시간(ms), 세로: 막 이동(mm). 회색 띠가 게이트 구간.</div>
   </div>
   <div class="find">
-   <h2>이 시뮬레이션으로 확인한 것</h2>
-   <p><strong>지금 CAD의 버튼은 L1을 풀지 못합니다.</strong>버튼은 위아래로 움직이는데 L1은 수평으로 도는 레버라서, 평평한 버튼 끝이 꼬리를 위에서 누르기만 합니다. 수정안은 버튼 끝을 45° 원뿔로 만들어 꼬리를 옆으로 밀어내는 방식입니다(1.5 mm 누르면 L1이 약 12° 돔).</p>
-   <p><strong>감기 정지를 풀어 주는 부품이 없습니다.</strong>CAD에서는 모션 스터디가 억지로 움직였을 뿐, 실제로 감기 정지 폴을 미는 부품이 없어 한 장 찍으면 다시 감을 수 없습니다. 수정안은 2막 롤러가 주행 끝에 닿으면 캠이 폴을 밀어 해제합니다. 덕분에 노출 중에 감기는 것도 막힙니다.</p>
-   <p><strong>막이 정지 상태에서 가속하므로 공칭 각도로는 속도가 맞지 않습니다.</strong>지금 다이얼 각도(24°, 48°…)는 막이 0.85 m/s로 일정하게 달린다고 보고 잡은 값입니다. 스프링으로 출발하면 게이트 첫머리에서 막이 아직 느리고, 2 mm 겹침만큼 두 막 사이 시간이 벌어집니다. 그래서 다이얼 각도를 위 표처럼 다시 잡아야 하고, 1/500은 런업을 늘리거나 겹침을 줄여야 나옵니다.</p>
+   <h2>v2.1에서 고친 것</h2>
+   <p><strong>버튼이 L1을 실제로 돌립니다.</strong>v2.0은 버튼이 위아래로만 움직여 수평 레버 L1의 꼬리를 누르기만 했습니다. v2.1은 L1 꼬리 끝에 29° 원뿔을 세우고 버튼 아래에 손가락(Ø1.0)을 달았습니다. 손가락이 원뿔 옆면을 누르면 원뿔이 옆으로 밀려 L1이 돕니다. 0.87 mm 누르면 10°(래치 풀림), 1.25 mm에서 캡이 상판에 닿아 13.6°로 멈춥니다.</p>
+   <p><strong>감기 정지는 셔터 래치가 맡습니다(바르낙 라이카 방식).</strong>v2.0의 스프로킷 폴은 풀어 줄 부품이 없어 삭제했습니다. 장전이 끝나면 L1 핀이 D1 노치에 떨어져 롤러 A를 양쪽으로 잠그고, 그래서 노브가 멈춥니다. 셔터가 풀리면 L1이 노치 밖에 머무르므로 다음 장을 감을 수 있습니다. 감는 힘을 받도록 L1 톱니를 Ø1.0 강철 핀으로 바꿨습니다.</p>
+   <p><strong>1/500이 나옵니다.</strong>막을 빠르게 하면 1/30(전개 시간 33 ms)이 안 나오고, 느리게 하면 다이얼 앞쪽에서 속도 간격이 좁아집니다. 둘 다 맞추고 게이트 전체에서 노출이 고르게 나오도록 예압을 막 1 1.6회전 · 막 2 0.8회전(래칫 16칸 · 8칸)으로 낮추고, 런업을 4 → 5 mm로 늘렸습니다(1막 창 1 mm 이동). 겹침은 2 mm 그대로입니다. 1/500은 게이트 안에서 1.6~2.04 ms(맨 오른쪽 끝만 −20%), 나머지 속도는 ±7% 안입니다. 다이얼 각도는 1/500 3.6°, 1/250 11.1°, 1/125 31.5°, 1/60 99.7°, 1/30 312.7°입니다.</p>
+   <p><strong>다이얼 디텐트를 바깥으로 옮겼습니다.</strong>1/500과 1/250이 7.5°밖에 안 떨어져서 반지름 3 mm 구멍으로는 겹칩니다. 다이얼을 Ø17.4로 키우고 디텐트 구멍을 반지름 7.2 mm(Ø0.55, 구멍 사이 살 0.39 mm)로 옮겼습니다. 핀은 Ø0.5 피아노선이고, 구멍은 출력 후 Ø0.55 드릴로 다듬는 것을 권합니다.</p>
    <p class="mute">질량·마찰은 출력 부품 부피로 추정한 값입니다(막 1 쪽 환산 질량 4.2 g, 막 2 쪽 2.2 g, 마찰 0.012 N). 실물을 만든 뒤 예압 래칫으로 맞추는 기준선으로 보세요.</p>
   </div>
  </div>
@@ -157,8 +158,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 {
 const $=id=>document.getElementById(id);
 const R=4,L=24,K=0.037,M1=4.2,M2=2.2,FF=0.012,PUSH=8*Math.PI/180*R;
-const SPEEDS=[{n:'1/500',t:2,cad:24},{n:'1/250',t:4,cad:48},{n:'1/125',t:8,cad:95},{n:'1/60',t:1000/60,cad:198},{n:'1/30',t:1000/30,cad:330}];
-const P={n1:4,n2:1.8,ov:2,g0:4,slow:150,mode:'fix',spd:2,th:95,rec:false};
+const SPEEDS=[{n:'1/500',t:2,cad:3.6},{n:'1/250',t:4,cad:11.1},{n:'1/125',t:8,cad:31.5},{n:'1/60',t:1000/60,cad:99.7},{n:'1/30',t:1000/30,cad:312.7}];
+const PRE={cad:{n1:4,n2:1.8,ov:2,g0:4,ang:[24,48,95,198,330]},fix:{n1:1.6,n2:0.8,ov:2,g0:5,ang:[3.6,11.1,31.5,99.7,312.7]}};
+const P={n1:1.6,n2:0.8,ov:2,g0:5,slow:150,mode:'fix',spd:2,th:31.5,rec:false};
 const S={fc:0,phase:'cocked',t:0,s1:0,v1:0,s2:0,v2:0,go2:false,l1:0,l2:0,p:0,press:false,wind:0,winding:false,ws:'engaged',sp:0,frames:0,exp:new Float64Array(72),done1:false,done2:false,tr:null,msg:'',bad:false,res:null};
 const N=72;
 const xs=Array.from({length:N},(_,i)=>9-18*(i+0.5)/N);
@@ -182,7 +184,7 @@ function circle(c,r,cls,extra=''){return `<circle cx="${c[0]}" cy="${c[1]}" r="$
 function spiral(c,rin,rout,turns,phase){let d='';const n=Math.max(40,Math.round(turns*36));for(let i=0;i<=n;i++){const f=i/n,a=phase+f*turns*2*Math.PI,r=rin+(rout-rin)*f;const p=[c[0]+r*Math.cos(a),c[1]+r*Math.sin(a)];d+=(i?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2)}return d}
 
 const A=W(25,-15.2),B=W(22.5,-6.5),A2=W(-25,-15.2),B2=W(-22.5,-6.5),GR=W(30.5,-3.2),GL=W(-30.5,-3.2),SPK=W(40,-6.05);
-const L1P=W(30.686,-15.27),L2P=W(27.887,-7.431),PL=W(39,-20),WSP=W(34.39,-5.132);
+const L1P=W(30.686,-15.27),L2P=W(27.887,-7.431),WSP=W(34.39,-5.132);let PL=W(37.083,-20.201);
 const plan=$('plan');
 function drawPlan(){
  const ra1=S.s1/R, ra2=S.s2/R; // roller rotation (rad, CCW)
@@ -219,13 +221,17 @@ function drawPlan(){
  g+=`<polyline points="${l2t.join(',')} ${L2P.join(',')} ${l2p.join(',')}" stroke="var(--ink)" stroke-width="0.6" fill="none"/>`+circle(l2p,0.45,'fill="var(--ink)"')+circle(L2P,0.6,'fill="var(--bg)" stroke="var(--ink)" stroke-width="0.25"');
  g+=`<text x="${L2P[0]+1}" y="${L2P[1]-0.8}" font-size="1.5" fill="var(--ink)">L2</text>`;
  // plunger
+ PL=P.mode==='fix'?W(37.083,-20.201):W(39,-20);
+ if(P.mode==='fix'){const cc=rotp(L1P,W(37.63,-19.246),l1);g+=circle(cc,2.5,'fill="none" stroke="var(--ink)" stroke-width="0.2" stroke-dasharray="0.5 0.3"')+circle(cc,0.3,'fill="var(--ink)"')}
  g+=circle(PL,2.4,`fill="${S.press?'var(--acc)':'var(--bg)'}" stroke="var(--ink)" stroke-width="0.3"`)+`<text x="${PL[0]}" y="${PL[1]+4.2}" font-size="1.5" text-anchor="middle" fill="var(--mute)">버튼</text>`;
  // sprocket + wind stop
  const spa=S.sp*Math.PI/180;g+=circle(SPK,4.4,'fill="var(--bg)" stroke="var(--ink)" stroke-width="0.3"');
  for(const k of[0,1]){const n=pt(SPK[0],SPK[1],4.4,spa+k*Math.PI+2.6);g+=circle(n,0.7,'fill="var(--plane)" stroke="var(--ink)" stroke-width="0.15"')}
- const wsOpen=S.ws!=='engaged';const wsTip=wsOpen?W(36.9,-9.4):W(36.3,-8.2);
- g+=`<line x1="${WSP[0]}" y1="${WSP[1]}" x2="${wsTip[0]}" y2="${wsTip[1]}" stroke="${wsOpen?'var(--ok)':'var(--bad)'}" stroke-width="0.6"/>`;
- g+=`<text x="${SPK[0]}" y="${SPK[1]+6.4}" font-size="1.5" text-anchor="middle" fill="var(--mute)">스프로킷 · 감기 정지 ${wsOpen?'풀림':'걸림'}</text>`;
+ const wsOpen=S.ws!=='engaged';
+ if(P.mode!=='fix'){const wsTip=wsOpen?W(36.9,-9.4):W(36.3,-8.2);
+  g+=`<line x1="${WSP[0]}" y1="${WSP[1]}" x2="${wsTip[0]}" y2="${wsTip[1]}" stroke="${wsOpen?'var(--ok)':'var(--bad)'}" stroke-width="0.6"/>`;
+  g+=`<text x="${SPK[0]}" y="${SPK[1]+6.4}" font-size="1.5" text-anchor="middle" fill="var(--mute)">스프로킷 · 감기 정지 폴 ${wsOpen?'풀림':'걸림'}</text>`}
+ else g+=`<text x="${SPK[0]}" y="${SPK[1]+6.4}" font-size="1.5" text-anchor="middle" fill="var(--mute)">스프로킷 · 감기 ${S.phase==='cocked'?'잠김 (L1 래치)':'풀림'}</text>`;
  plan.innerHTML=g;
 }
 function drawGate(){
@@ -242,13 +248,17 @@ function drawGate(){
  g+=`<text x="0" y="-13" font-size="1.6" text-anchor="middle" fill="var(--ink)">틈 ${open.toFixed(2)} mm</text>`;
  $('gate').innerHTML=g;
  // inset: plunger + L1 tail side view
- const fix=P.mode==='fix', py=6+S.p*8, tailX=10+(fix?S.l1/12*6:0);
- let h=`<rect x="0" y="0" width="30" height="46" fill="var(--plane)"/>`;
- h+=`<rect x="11" y="${py-14}" width="8" height="14" fill="var(--bg)" stroke="var(--ink)" stroke-width="0.4"/>`;
- h+=fix?`<polygon points="11,${py} 19,${py} 15,${py+4}" fill="var(--bg)" stroke="var(--ink)" stroke-width="0.4"/>`:`<rect x="11" y="${py}" width="8" height="0.6" fill="var(--ink)"/>`;
- h+=`<rect x="${tailX+5}" y="26" width="5" height="3" fill="var(--ink)"/>`;
- h+=`<text x="15" y="36" font-size="3" text-anchor="middle" fill="var(--ink)">L1 꼬리</text><text x="15" y="42" font-size="2.6" text-anchor="middle" fill="var(--mute)">${fix?'원뿔이 옆으로 밂':'위에서 누르기만 함'}</text>`;
- $('inset').innerHTML=h;$('insetcap').textContent=fix?'수정안: 45° 원뿔 끝':'현재 CAD: 평평한 끝';
+ const fix=P.mode==='fix';let h=`<rect x="0" y="0" width="30" height="46" fill="var(--plane)"/>`;
+ if(fix){const k=3.2, base=30, py=base-1.15*k+S.p*k, sh=S.l1/13.6*1.9*k; // 3.2 units/mm
+  const cx=11+1.1*k+sh, top=base-1.3*k, rb=2.5*k, rt=0.15*k;
+  h+=`<rect x="${cx-rb}" y="${base}" width="${2*rb}" height="${0.6*k}" fill="var(--ink)"/>`;
+  h+=`<polygon points="${cx-rb},${base} ${cx-rt},${top} ${cx+rt},${top} ${cx+rb},${base}" fill="var(--c1)" stroke="var(--ink)" stroke-width="0.3"/>`;
+  h+=`<rect x="${11-2.4*k}" y="${py-1.2*k-12}" width="${4.8*k}" height="12" fill="var(--bg)" stroke="var(--ink)" stroke-width="0.4"/>`;
+  h+=`<rect x="${11-0.5*k}" y="${py-1.2*k}" width="${k}" height="${1.2*k}" fill="var(--acc)" stroke="var(--ink)" stroke-width="0.3"/>`;
+  h+=`<text x="15" y="38.5" font-size="3" text-anchor="middle" fill="var(--ink)">L1 원뿔 ${S.l1.toFixed(1)}°</text><text x="15" y="43" font-size="2.6" text-anchor="middle" fill="var(--mute)">손가락이 옆면을 밂</text>`;}
+ else{const py=6+S.p*8;h+=`<rect x="11" y="${py-14}" width="8" height="14" fill="var(--bg)" stroke="var(--ink)" stroke-width="0.4"/><rect x="11" y="${py}" width="8" height="0.6" fill="var(--ink)"/>`;
+  h+=`<rect x="15" y="26" width="5" height="3" fill="var(--ink)"/><text x="15" y="36" font-size="3" text-anchor="middle" fill="var(--ink)">L1 꼬리</text><text x="15" y="42" font-size="2.6" text-anchor="middle" fill="var(--mute)">위에서 누르기만 함</text>`}
+ $('inset').innerHTML=h;$('insetcap').textContent=fix?'v2.1: 버튼 손가락 + L1 원뿔(29°)':'v2.0: 평평한 버튼 끝';
 }
 function drawBars(){
  const nom=SPEEDS[P.spd]?SPEEDS[P.spd].t:null;const mx=Math.max(...S.exp,nom||0,1)*1.15;
@@ -269,7 +279,7 @@ function stepRun(dtSim){const h=0.002;let n=Math.ceil(dtSim/h);const dt=dtSim/n;
   const sc=P.th*Math.PI/180*R;
   if(!S.go2&&S.s1>=sc){S.l2=Math.min(16,(S.s1-sc)/PUSH*10);if(S.l2>=10){S.go2=true;S.trel=S.t}}
   if(S.go2&&S.l2<16)S.l2=Math.min(16,S.l2+0.5);
-  if(S.go2&&!S.done2){const F=K*(2*Math.PI*P.n2+(L-S.s2)/R)/R;S.v2+=Math.max(0,F-FF)/M2*dt;S.s2+=S.v2*dt;if(S.s2>=L){S.s2=L;S.v2=0;S.done2=true;S.t2=S.t;if(P.mode==='fix')S.ws='free'}}
+  if(S.go2&&!S.done2){const F=K*(2*Math.PI*P.n2+(L-S.s2)/R)/R;S.v2+=Math.max(0,F-FF)/M2*dt;S.s2+=S.v2*dt;if(S.s2>=L){S.s2=L;S.v2=0;S.done2=true;S.t2=S.t}}
   // exposure
   const e1=9+P.g0-S.s1,e2=9+P.g0-P.ov-S.s2;for(let i=0;i<N;i++){const x=xs[i];if(x>=e1&&x<e2)S.exp[i]+=dt}
   if(S.tr&&(k%10===0))S.tr.push([S.t,S.s1,S.s2]);
@@ -278,27 +288,28 @@ function stepRun(dtSim){const h=0.002;let n=Math.ceil(dtSim/h);const dt=dtSim/n;
  if(S.done1&&!S.go2&&S.t>200){S.go2=true;S.trel=S.t}
  if(S.t>600){S.done1=S.done2=true;S.ws='free'}
  if(S.done1&&S.done2){S.phase='done';
-  S.msg=P.mode==='fix'?'2막이 끝에서 감기 정지 폴을 밀어 풀었습니다. 감기 버튼으로 장전하세요.':'노출은 끝났지만 감기 정지를 푸는 부품이 없어 감기가 잠겨 있습니다(현재 CAD). 수정안으로 바꾸면 감을 수 있습니다.';S.bad=P.mode!=='fix';drawChart()}
+  S.msg=P.mode==='fix'?'노출 끝. L1이 노치 밖 D1 테두리에 올라타 있어 감기가 풀려 있습니다. 감기 버튼으로 장전하세요.':'노출은 끝났지만 감기 정지 폴을 푸는 부품이 없어 감기가 잠겨 있습니다(v2.0).';S.bad=P.mode!=='fix';drawChart()}
 }
-function release(){S.phase='running';S.t=0;S.s1=S.s2=S.v1=S.v2=0;S.go2=false;S.done1=S.done2=false;S.l2=0;S.exp=new Float64Array(N);S.tr=[];S.msg='L1이 D1 노치에서 빠졌습니다. 막 1이 스프링 힘으로 가속합니다.';S.bad=false;if(P.mode==='fix')S.ws='engaged'}
+function release(){S.phase='running';S.t=0;S.s1=S.s2=S.v1=S.v2=0;S.go2=false;S.done1=S.done2=false;S.l2=0;S.exp=new Float64Array(N);S.tr=[];S.msg='L1이 D1 노치에서 빠졌습니다. 막 1이 스프링 힘으로 가속합니다.';S.bad=false;S.ws=P.mode==='fix'?'free':'engaged'}
 let last=performance.now();
 function frame(now){const dt=Math.min(50,now-last);last=now;
  // plunger
- S.p=S.press?Math.min(1.5,S.p+dt*0.02):Math.max(0,S.p-dt*0.03);
+ const pmax=P.mode==='fix'?1.25:1.5;S.p=S.press?Math.min(pmax,S.p+dt*0.02):Math.max(0,S.p-dt*0.03);
+ const l1p=Math.max(0,Math.min(13.6,(S.p-0.1)*12.92));
  if(S.phase==='cocked'){
-  if(P.mode==='fix'){S.l1=Math.max(0,Math.min(12,(S.p-0.3)/1.1*12));if(S.l1>=10)release()}
-  else{S.l1=0;if(S.p>0.4&&!S.bad){S.msg='버튼이 L1 꼬리를 위에서 누르기만 하고 L1은 돌지 않습니다. 1막이 풀리지 않습니다(현재 CAD).';S.bad=true}}
- }else if(S.phase!=='winding'){S.l1=Math.max(4,P.mode==='fix'?Math.max(0,(S.p-0.3)/1.1*12):0)}
+  if(P.mode==='fix'){S.l1=l1p;if(S.l1>=10)release()}
+  else{S.l1=0;if(S.p>0.4&&!S.bad){S.msg='버튼이 L1 꼬리를 위에서 누르기만 하고 L1은 돌지 않습니다. 1막이 풀리지 않습니다(v2.0).';S.bad=true}}
+ }else if(S.phase!=='winding'){S.l1=Math.max(9,P.mode==='fix'?l1p:0)}
  if(S.phase==='running'){stepRun(dt/P.slow);if(++S.fc%6===0)drawChart()}
  // wind
  if(S.winding){
-  if(S.phase==='cocked'){S.msg='이미 장전돼 있습니다. 감기 정지 폴이 스프로킷을 잡고 있습니다.';S.bad=false}
-  else if(S.phase==='running'){S.msg='막이 달리는 중에는 감기 정지가 걸려 있어 감기지 않습니다.';S.bad=false}
-  else if(S.ws==='engaged'){S.msg='감기 정지가 걸려 있어 노브가 돌지 않습니다(해제 장치 없음 — 현재 CAD).';S.bad=true}
+  if(S.phase==='cocked'){S.msg=P.mode==='fix'?'이미 장전돼 있습니다. L1 핀이 D1 노치에 걸려 롤러 A가 더 감기지 않으므로 노브가 멈춥니다.':'이미 장전돼 있습니다. 감기 정지 폴이 스프로킷을 잡고 있습니다.';S.bad=false}
+  else if(S.phase==='running'){S.msg='막이 달리는 중입니다(수십 ms). 끝난 뒤에 감기세요.';S.bad=false}
+  else if(S.ws==='engaged'){S.msg='감기 정지 폴이 걸려 있어 노브가 돌지 않습니다(해제 장치 없음 — v2.0).';S.bad=true}
   else{S.phase='winding';const dw=dt*0.35;S.wind=Math.min(270,S.wind+dw);S.sp+=dw*2/3;
-   const c=Math.max(0,S.wind/270*360-16)*Math.PI/180*R;S.s1=S.s2=Math.max(0,L-c);S.l1=4;S.l2=Math.max(0,16-S.wind/270*16);
+   const c=Math.max(0,S.wind/270*360-16)*Math.PI/180*R;S.s1=S.s2=Math.max(0,L-c);S.l1=9;S.l2=Math.max(0,16-S.wind/270*16);
    S.msg='감는 중: 스프로킷 → 기어 → 러그가 16° 헛돈 뒤 롤러 A·B를 함께 감습니다. 스프링이 다시 감깁니다.';S.bad=false;
-   if(S.wind>=270){S.phase='cocked';S.wind=0;S.s1=S.s2=0;S.l1=S.l2=0;S.ws='engaged';S.frames+=1;S.msg=`장전 완료. 래치가 노치에 떨어지고 감기 정지가 걸렸습니다. (${S.frames}장)`}}
+   if(S.wind>=270){S.phase='cocked';S.wind=0;S.s1=S.s2=0;S.l1=S.l2=0;S.ws='engaged';S.frames+=1;S.msg=P.mode==='fix'?`장전 완료. L1·L2가 노치에 떨어지고, 롤러 A가 잠겨 노브가 멈췄습니다. (${S.frames}장)`:`장전 완료. 래치가 노치에 떨어지고 감기 정지 폴이 걸렸습니다. (${S.frames}장)`}}
  }
  drawPlan();drawGate();drawBars();ui();requestAnimationFrame(frame)}
 
@@ -317,20 +328,21 @@ new ResizeObserver(drawChart).observe($('chart'));
 // --- table ---
 function recompute(){pr1=profile(P.n1,M1);pr2=profile(P.n2,M2);
  const rows=SPEEDS.map(sp=>{const cadE=pr1&&pr2?expoAt(sp.cad,0):NaN;const r=pr1&&pr2?solve(sp.t):{};sp.rec=r.th;
-  const dev=r.th!=null?(expoAt(r.th,-8.8)-expoAt(r.th,8.8)):NaN;
-  const rec=r.th!=null?r.th.toFixed(0)+'°':r.min!=null?`불가 (최소 ${r.min.toFixed(1)} ms)`:'주행보다 김';
-  return `<tr><td>${sp.n}</td><td class="n">${sp.cad}°</td><td class="n">${isNaN(cadE)?'—':cadE.toFixed(1)+' ms'}</td><td class="n">${rec}</td><td class="n">${isNaN(dev)?'—':'±'+(Math.abs(dev)/2).toFixed(2)+' ms'}</td></tr>`});
+  const dev=r.th!=null?Math.max(...[8.8,6,3,-3,-6,-8.8].map(x=>Math.abs(expoAt(r.th,x)-sp.t)))*2:NaN;
+  const rec=r.th!=null?r.th.toFixed(1)+'°':r.min!=null?`불가 (최소 ${r.min.toFixed(1)} ms)`:'주행보다 김';
+  return `<tr><td>${sp.n}</td><td class="n">${sp.cad}°</td><td class="n">${isNaN(cadE)?'—':cadE.toFixed(1)+' ms'}</td><td class="n">${rec}</td><td class="n">${isNaN(dev)?'—':'±'+(Math.abs(dev)/2).toFixed(2)+' ms ('+Math.round(Math.abs(dev)/2/sp.t*100)+'%)'}</td></tr>`});
  document.querySelector('#tab tbody').innerHTML=pr1&&pr2?rows.join(''):'<tr><td colspan="5">스프링 힘이 마찰보다 약해 막이 끝까지 가지 못합니다. 예압을 올리세요.</td></tr>'}
 
 // --- controls ---
 const spBox=$('speeds');spBox.innerHTML=SPEEDS.map((s,i)=>`<button data-i="${i}" aria-pressed="${i===P.spd}">${s.n}</button>`).join('');
-function setSpeed(i){P.spd=i;const sp=SPEEDS[i];P.th=Math.round(P.rec&&sp.rec!=null?sp.rec:sp.cad);$('th').value=P.th;out();spBox.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i))}
+function setSpeed(i){P.spd=i;const sp=SPEEDS[i];P.th=+(P.rec&&sp.rec!=null?sp.rec:sp.cad).toFixed(1);$('th').value=P.th;out();spBox.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i))}
 spBox.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSpeed(+b.dataset.i)});
-const setMode=m=>{P.mode=m;$('mCad').setAttribute('aria-pressed',m==='cad');$('mFix').setAttribute('aria-pressed',m==='fix');S.msg='';S.bad=false;if(S.phase==='done'&&m==='fix'&&S.done2)S.ws='free'};
+const setMode=m=>{P.mode=m;$('mCad').setAttribute('aria-pressed',m==='cad');$('mFix').setAttribute('aria-pressed',m==='fix');S.msg='';S.bad=false;if(S.phase==='done'&&m==='fix')S.ws='free';
+ const pr=PRE[m];P.n1=pr.n1;P.n2=pr.n2;P.ov=pr.ov;P.g0=pr.g0;$('n1').value=pr.n1;$('n2').value=pr.n2;$('ov').value=pr.ov;$('g0').value=pr.g0;SPEEDS.forEach((sp,i)=>sp.cad=pr.ang[i]);recompute();setSpeed(P.spd)};
 $('mCad').onclick=()=>setMode('cad');$('mFix').onclick=()=>setMode('fix');
-function out(){$('oSlow').textContent='×'+P.slow+' 느리게';$('oN1').textContent=P.n1.toFixed(1)+'회전';$('oN2').textContent=P.n2.toFixed(1)+'회전';$('oOv').textContent=P.ov.toFixed(1)+' mm';$('oG0').textContent=P.g0.toFixed(1)+' mm';$('oTh').textContent=P.th+'°'}
+function out(){$('oSlow').textContent='×'+P.slow+' 느리게';$('oN1').textContent=P.n1.toFixed(1)+'회전';$('oN2').textContent=P.n2.toFixed(1)+'회전';$('oOv').textContent=P.ov.toFixed(1)+' mm';$('oG0').textContent=P.g0.toFixed(1)+' mm';$('oTh').textContent=P.th.toFixed(1)+'°'}
 for(const [id,key] of [['slow','slow'],['n1','n1'],['n2','n2'],['ov','ov'],['g0','g0'],['th','th']])$(id).addEventListener('input',e=>{P[key]=+e.target.value;out();if(key!=='slow'&&key!=='th')recompute()});
-$('useRec').onclick=()=>{P.rec=!P.rec;$('useRec').textContent=P.rec?'속도 칩을 CAD 각도로 되돌리기':'속도 칩을 맞는 각도로 쓰기';setSpeed(P.spd)};
+$('useRec').onclick=()=>{P.rec=!P.rec;$('useRec').textContent=P.rec?'속도 칩을 다이얼 각도로 되돌리기':'속도 칩을 맞는 각도로 쓰기';setSpeed(P.spd)};
 const hold=(el,on,off)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture(e.pointerId);el.classList.add('on');on()});for(const ev of['pointerup','pointercancel','lostpointercapture'])el.addEventListener(ev,()=>{el.classList.remove('on');off()})};
 hold($('btnShoot'),()=>S.press=true,()=>S.press=false);
 hold($('btnWind'),()=>S.winding=true,()=>S.winding=false);
